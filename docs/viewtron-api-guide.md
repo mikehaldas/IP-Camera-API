@@ -1767,7 +1767,7 @@ The NVR also has an HTTP Post system configured in its web interface. The NVR sy
 
 > Tested: IPC v1.9 (firmware 5.1.4.0, API version 1.7)
 
-> **v2.1 firmware:** `GetHttpPostConfig` and `SetHttpPostConfig` return HTTP 400 with `errorCode="1"` (Invalid Request) and are not listed by `GetSupportedAPIs`. Set up HTTP POST in the camera web interface (Network → HTTP POST, or similar). The commands below apply to firmware that lists them.
+> **v2.1 firmware:** `GetHttpPostConfig` and `SetHttpPostConfig` return HTTP 400 with `errorCode="1"` (Invalid Request) and are not listed by `GetSupportedAPIs`. Set up HTTP POST in the camera web interface (Config > Network > More... > HTTP Notification). The commands below apply to firmware that lists them.
 
 #### GetHttpPostConfig
 
@@ -2665,7 +2665,7 @@ Face detection with attribute analysis. NVR equivalent of IPC `VFD`. Uses `faceL
 
 #### Image Configuration Options (NVR)
 
-The NVR alarm server settings allow configuring which images are sent. The `eventInfo` and `targetListInfo` are always present regardless of image setting.
+The HTTP POST page Attaching Image setting controls which images are sent: Snap sends the target crop, and Original sends the full scene. Alarm Server is a different feature. See [NVR Setup](https://videos.cctvcamerapros.com/developer/docs/getting-started/http-post-setup#nvr-setup). The `eventInfo` and `targetListInfo` are always present regardless of image setting.
 
 | NVR Setting | `sourceDataInfo` | `targetImageData` | `targetListInfo` | Typical Size |
 |---|---|---|---|---|

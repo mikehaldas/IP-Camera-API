@@ -143,7 +143,7 @@ See [`examples/README.md`](examples/README.md) for the full index, key format di
 Setup guide: https://videos.cctvcamerapros.com/support/topic/ip-camera-api-webbooks
 
 **NVR:** Configure the HTTP Post endpoint in the NVR's Network > HTTP POST settings (Integration > HTTP POST in the sidebar). All cameras connected to the NVR's PoE ports will have their AI events forwarded automatically.
-Setup guide: https://videos.cctvcamerapros.com/support/topic/setup-nvr-api-webhooks
+Setup guide: https://videos.cctvcamerapros.com/developer/docs/getting-started/http-post-setup#nvr-setup
 
 **Server installation:** See [INSTALL.md](INSTALL.md). Tested on Ubuntu Linux and Raspberry Pi.
 
@@ -157,7 +157,7 @@ Setup guide: https://videos.cctvcamerapros.com/support/topic/setup-nvr-api-webho
 | [LPR Application Guide](https://videos.cctvcamerapros.com/developer/docs/applications/license-plate-recognition-camera-api/) | Plate recognition webhook formats and code examples |
 | [XML Examples](examples/) | Sample XML payloads for all alarm types with format documentation |
 | [IP Camera Setup Guide](https://videos.cctvcamerapros.com/support/topic/ip-camera-api-webbooks) | Configure IP camera HTTP Post webhooks |
-| [NVR Setup Guide](https://videos.cctvcamerapros.com/support/topic/setup-nvr-api-webhooks) | Configure NVR HTTP Post webhooks |
+| [NVR Setup Guide](https://videos.cctvcamerapros.com/developer/docs/getting-started/http-post-setup#nvr-setup) | Configure NVR HTTP Post webhooks |
 
 ## Products
 
