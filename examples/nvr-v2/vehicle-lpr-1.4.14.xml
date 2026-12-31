@@ -15,7 +15,7 @@
 	<messageType>alarmData</messageType>
 	<deviceInfo>
 		<deviceName><![CDATA[Demo NVR]]></deviceName>
-		<ip><![CDATA[192.168.1.10]]></ip>
+		<ip><![CDATA[192.0.2.10]]></ip>
 		<mac><![CDATA[00:00:00:00:00:00]]></mac>
 	</deviceInfo>
 	<smartType>vehicle</smartType>

@@ -176,7 +176,7 @@ On the HTTP POST page, check **Enable** and fill in your server details.
 | Setting | Description | Example |
 |---------|-------------|---------|
 | **Enable** | Turns HTTP POST on | Checked |
-| **Server Address** | IP address of your API server | `192.168.1.50` |
+| **Server Address** | IP address of your API server | `192.0.2.50` |
 | **Port** | Port your server listens on | `5002` |
 | **Path** | URL path for the webhook endpoint | `/` |
 | **Protocol** | `HTTP` | `HTTP` |
