@@ -145,17 +145,60 @@ On LPR-IP4 firmware 5.3.1, saving an entry here also turns on the older V1 HTTP 
 
 ## NVR Setup
 
-Viewtron NVRs can forward camera AI events, including license plate recognition, by HTTP POST. This was tested on a VT-NVR-8 running firmware 1.4.14 (API 2.0.1). Configure HTTP POST in the NVR's web interface. The NVR API does not expose this setting: `GetHttpPostConfig` and `SetHttpPostConfig` are not supported on the NVR.
+Viewtron NVRs can forward camera AI events, including license plate recognition, by HTTP POST. This walkthrough was captured on a VT-NVR-8 running firmware 1.4.14 (API 2.0.1). Configure HTTP POST in the NVR's web interface. The NVR API does not expose this setting: `GetHttpPostConfig` and `SetHttpPostConfig` are not supported on the NVR.
 
-Open the NVR web interface and go to **Network > HTTP POST** (**Integration > HTTP POST** in the sidebar). Set the target IP, port, and path of your server. For example, use `192.168.1.50`, port `5002`, and path `/API`.
+Only **Region Intrusion** and **Plate Recognition** were tested on this firmware. Other event types appear in the Event Type dialog, but they were not verified for this guide.
 
-<!-- TODO: add NVR HTTP POST screenshots for VT-NVR-8 firmware 1.4.14. Do not reuse Alarm Server screenshots. -->
-
-HTTP POST on a Viewtron NVR needs NVR firmware that supports it. After you save the destination, the NVR forwards AI events from cameras on its channels, including LPR, in the v2.0.0 XML format. The NVR does not send `traject` real-time tracking data.
+The NVR forwards events in the v2.0.0 XML format and does not send `traject` real-time tracking data.
 
 :::caution Alarm Server is not HTTP POST
 Some NVR firmware has a page called **Alarm Server** under **Event Notification**. That is a separate feature, not HTTP POST, so it is not covered in this guide.
 :::
+
+### Step 1: Open Network from the Main Menu
+
+From the live view, open the Main Menu and choose **Network**.
+
+![NVR Main Menu with the Network tile selected](./img/http-post-setup/nvr-http-post-1-main-menu.jpg)
+
+### Step 2: Open HTTP POST under Integration
+
+In the left menu under **Integration**, click **HTTP POST**.
+
+![Network page with Integration expanded and HTTP POST highlighted](./img/http-post-setup/nvr-http-post-2-network-integration.jpg)
+
+### Step 3: Configure the HTTP POST destination
+
+On the HTTP POST page, check **Enable** and fill in your server details.
+
+![NVR HTTP POST settings page](./img/http-post-setup/nvr-http-post-3-settings.jpg)
+
+| Setting | Description | Example |
+|---------|-------------|---------|
+| **Enable** | Turns HTTP POST on | Checked |
+| **Server Address** | IP address of your API server | `192.168.1.50` |
+| **Port** | Port your server listens on | `5002` |
+| **Path** | URL path for the webhook endpoint | `/` |
+| **Protocol** | `HTTP` | `HTTP` |
+| **Username / Password** or **Anonymous Login** | Optional authentication for your server. Check **Anonymous Login** unless your server requires credentials | Anonymous Login checked |
+| **Connection** | `Persistent Connection` | `Persistent Connection` |
+| **Interval Time[s]** | Seconds between keepalive posts when **Send Heartbeat** is checked. `30` produces a keepalive about every 30 seconds | `30` |
+| **Send Heartbeat** | Check to send periodic keepalive POSTs | Checked |
+| **Schedule** | When to send events | `24x7` |
+| **Attaching Image** | **Snap** sends the target crop. **Original** sends the full scene | Both checked |
+| **Event Type** | Detection types this NVR forwards. Click **Configure** to edit the list | Region Intrusion, Plate Recognition |
+
+The **Manage** button next to Schedule opens the schedule editor. **Test** checks that the NVR can reach your server. **Apply** saves the page. **Default** restores the page defaults.
+
+### Step 4: Select event types
+
+Click **Configure** next to **Event Type**. Move events from the **Event** list to **Send Event** with **>>**. For example, add **Region Intrusion** and **Plate Recognition**. Click **OK**, then click **Apply** on the HTTP POST page.
+
+![Event Type dialog with Region Intrusion and Plate Recognition in Send Event](./img/http-post-setup/nvr-http-post-4-event-type.jpg)
+
+The **Event** list includes Motion Alarm, Sensor Alarm, Camera Offline, Object Abandoned/Missing, Video Exception, Line Crossing, Region Entrance, Region Exiting, Face Detection, Fire Detection, Temperature Detection, Loitering Detection, and more. The list scrolls.
+
+Only Region Intrusion and Plate Recognition were tested. Enabling another type here does not mean that type was verified for this firmware.
 
 ### Camera-direct vs NVR-forwarded
 
@@ -205,7 +248,7 @@ See [examples/nvr-v2/vehicle-lpr-1.4.14.xml](https://github.com/mikehaldas/IP-Ca
 
 - **Dedupe** NVR intrusion events by `eventId` plus channel. Repeat `alarmData` posts for the same event share `eventId` and `targetId`.
 - **alarmStatus** posts are small on/off notices with no images. Ignore them if you only need the event payload, or use them as the start and stop signal. They arrive about 240 ms before and after the matching intrusion `alarmData`.
-- **Keepalives** on the tested NVR arrived about every 30 seconds. Acknowledge every keepalive the same way you acknowledge event posts. See [Server Requirements](#server-requirements).
+- **Keepalives** on the tested NVR arrived about every 30 seconds, matching **Interval Time[s]** `30` with **Send Heartbeat** checked. Acknowledge every keepalive the same way you acknowledge event posts. See [Server Requirements](#server-requirements).
 - NVR LPR posts have no `eventId` and no channel, so the intrusion dedupe key does not apply. Use plate text, `targetId`, and time, and do not assume you can tell which camera produced the read.
 
 ---
