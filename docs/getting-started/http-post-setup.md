@@ -15,6 +15,8 @@ sidebar_position: 5
 
 Before your server can receive AI detection events, you need to enable HTTP POST on the device that will send them. This page walks through the web interface setup for both IP cameras and NVRs.
 
+Jump to: [IP Camera Setup](#ip-camera-setup) | [NVR Setup](#nvr-setup) | [Camera-direct vs NVR-forwarded](#camera-direct-vs-nvr-forwarded) | [Handling NVR events](#handling-nvr-events)
+
 :::tip Which device should send events?
 - **IP Camera (direct)** - camera sends HTTP POST directly to your server. A camera plugged into the NVR's PoE ports is not reachable on the LAN, so to post directly put it on a PoE switch.
 - **NVR (forwarded)** - NVR receives events from connected cameras and forwards them to your server. Use this when cameras are connected to the NVR's built-in PoE ports, or when you want a single endpoint for all cameras.
@@ -23,7 +25,7 @@ Before your server can receive AI detection events, you need to enable HTTP POST
 
 ---
 
-## IP Camera Setup
+## IP Camera Setup {#ip-camera-setup}
 
 ### Step 1: Access the Camera Web Interface
 
@@ -143,7 +145,7 @@ On LPR-IP4 firmware 5.3.1, saving an entry here also turns on the older V1 HTTP 
 
 ---
 
-## NVR Setup
+## NVR Setup {#nvr-setup}
 
 Viewtron NVRs can forward camera AI events, including license plate recognition, by HTTP POST. This walkthrough was captured on a VT-NVR-8 running firmware 1.4.14 (API 2.0.1). Configure HTTP POST in the NVR's web interface. The NVR API does not expose this setting: `GetHttpPostConfig` and `SetHttpPostConfig` are not supported on the NVR.
 
@@ -200,7 +202,7 @@ The **Event** list includes Motion Alarm, Sensor Alarm, Camera Offline, Object A
 
 Only Region Intrusion and Plate Recognition were tested. Enabling another type here does not mean that type was verified for this firmware.
 
-### Camera-direct vs NVR-forwarded
+### Camera-direct vs NVR-forwarded {#camera-direct-vs-nvr-forwarded}
 
 A camera plugged into the NVR's PoE ports is not reachable on the LAN. To receive camera-direct posts, connect that camera to a PoE switch on the LAN and point the camera's own HTTP POST at your server. Use NVR forwarding when the cameras stay on the NVR PoE ports, or when you want one destination for every channel.
 
@@ -244,7 +246,7 @@ The key gap: **NVR plate posts do not say which channel or camera read the plate
 
 See [examples/nvr-v2/vehicle-lpr-1.4.14.xml](https://github.com/mikehaldas/IP-Camera-API/blob/main/examples/nvr-v2/vehicle-lpr-1.4.14.xml) for a sanitized NVR plate post from this firmware, and [NVR Event Format](/docs/api-reference/events/nvr-event-format) for the v2.0.0 XML reference.
 
-### Handling NVR events
+### Handling NVR events {#handling-nvr-events}
 
 - **Dedupe** NVR intrusion events by `eventId` plus channel. Repeat `alarmData` posts for the same event share `eventId` and `targetId`.
 - **alarmStatus** posts are small on/off notices with no images. Ignore them if you only need the event payload, or use them as the start and stop signal. They arrive about 240 ms before and after the matching intrusion `alarmData`.
