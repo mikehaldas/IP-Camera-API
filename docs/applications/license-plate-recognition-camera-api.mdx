@@ -34,7 +34,7 @@ The API also supports managing an on-camera plate database with whitelist and bl
 
 1. **Install an LPR camera** at the vehicle entry point — position the camera to capture plates at the correct angle and distance
 2. **Configure LPR detection** on the camera — set the plate region (U.S.A, Canada, Europe, etc.), sensitivity, and detection zone
-3. **Enable HTTP POST webhooks** — point the camera or NVR at your server's IP and port
+3. **[Enable HTTP POST webhooks](/docs/getting-started/http-post-setup)** - point the camera or NVR at your server's IP and port
 4. **Manage the plate database** (optional) — add plates to the whitelist or blacklist using the [AddLicensePlates API](/docs/api-reference/smart-detection/license-plate-recognition-config#addlicenseplates) with owner info
 5. **Your server receives XML** when a plate is read — the POST includes the plate number, plate group status, plate crop image, and vehicle attributes
 6. **Parse the event** using the [Viewtron Python SDK](/docs/getting-started/python-sdk) (`pip install viewtron`) or raw XML parsing in any language
@@ -51,7 +51,7 @@ Each LPR webhook POST contains the fields below. Field names differ between a ca
 | `vehicleDirect` | IPC: `approach` or `away` |
 | `PlateConfidence` | IPC: confidence in the `count` attribute, 0-10000 (`count="9900"` = 99%) |
 | `vehicleListType` | IPC: `whiteList` or `blackList` on firmware 5.3.1, absent if the plate is on no list. Never sent on firmware 5.1.x. `temporaryList` is documented but not yet confirmed in a captured post. |
-| `licensePlateMatchInfo/groupName` | NVR: user-defined group name (e.g., "Whitelist", "Residents"), or absent if not in database. Not yet confirmed in a captured post. |
+| `licensePlateMatchInfo/groupName` | NVR: user-defined group name (e.g., "Whitelist", "Residents"), or absent if not in database. On the 1.4.14 capture, `licensePlateMatchInfo` was empty on the NVR post even though the same plate posted camera-direct showed list status. In our tests the NVR did not forward list status; use camera-direct posts when you need list/group status. We did not test plates added to the NVR's own list. |
 | `plateColor` / `licensePlateAttribute/color` | Plate color. IPC: a numeric code in the `count` attribute. NVR: a color name |
 | `carAttr/type` / `carAttribute/carType` | Vehicle type: `saloon car` (IPC 5.3.1), or `sedan`, `suv`, `mpv`, `truck`, etc. (NVR) |
 | `carAttr/color` / `carAttribute/color` | Vehicle color |
@@ -152,8 +152,8 @@ See the [Node.js SDK reference](/docs/nodejs-sdk-reference/events) for all event
 
 The NVR v2.0 format uses `licensePlateListInfo` with detailed vehicle attributes and `licensePlateMatchInfo` for plate database group matching:
 
-:::caution Not yet re-verified
-This NVR sample has not been confirmed against a current captured post. In particular, whether `licensePlateMatchInfo/groupName` appears, and its exact name, is unconfirmed. Log the raw post body from your NVR before you rely on these fields.
+:::note Firmware 1.4.14 capture
+On the 1.4.14 NVR capture, `licensePlateMatchInfo` was empty even though the same plate posted camera-direct showed list status. In our tests the NVR did not forward list status; use camera-direct posts when you need list/group status. We did not test plates added to the NVR's own list.
 :::
 
 ```xml
@@ -380,6 +380,6 @@ Viewtron LPR cameras also integrate with automation platforms via published pack
 
 - **Email:** mike@viewtron.com
 - **Phone:** 561-433-8488
-- **Forum:** [NVR Webhook Setup Guide](https://videos.cctvcamerapros.com/support/topic/setup-nvr-api-webhooks)
+- **Forum:** [NVR Webhook Setup Guide](/docs/getting-started/http-post-setup#nvr-setup)
 
 Mike Haldas is available for questions, consultation, and custom software development for Viewtron API related projects. Email details about your project to mike@viewtron.com.

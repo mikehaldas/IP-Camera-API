@@ -31,7 +31,7 @@ NVRs send alarm data using config version `2.0.0` with `Content-Type: applicatio
 
 ## Keepalive
 
-Periodic heartbeat. The interval is most likely set by the heartbeat or keepalive setting in the NVR's HTTP POST or alarm server configuration, so don't assume a fixed number. The NVR interval has not been measured. An earlier version of this page said "approximately every 10 seconds"; that figure is unconfirmed. Base any "connection lost" timeout on the interval you configured.
+Periodic heartbeat. Keepalives follow **Interval Time[s]** on the NVR's HTTP POST page when **Send Heartbeat** is checked (`30` gave about 30 s keepalives on firmware 1.4.14), so don't assume a fixed number. An earlier version of this page said "approximately every 10 seconds"; that figure is unconfirmed. Base any "connection lost" timeout on the interval you configured.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
@@ -358,8 +358,8 @@ Full-frame object detection. NVR equivalent of IPC `VSD`.
 
 License plate recognition. NVR equivalent of IPC `VEHICE` / `VEHICLE`. Uses a completely different XML structure -- `licensePlateListInfo` instead of `eventInfo` + `targetListInfo`.
 
-:::caution Not yet re-verified
-This section has not been confirmed against a current captured NVR plate post. Treat the field names, the 20-digit `currentTime`, and whether `licensePlateMatchInfo/groupName` appears as unconfirmed. Log the raw post body from your NVR before you rely on them.
+:::note Firmware 1.4.14 capture
+A VT-NVR-8 firmware 1.4.14 plate post used `messageType` `alarmData` and `smartType` `vehicle`. The plate is at `licensePlateListInfo/item/licensePlateAttribute/licensePlateNumber`. Color is text. `targetId` is present. Missing: `channelId`, `eventId`, confidence, direction, and plate start/stop `alarmStatus`. `licensePlateMatchInfo` was empty. `sourceDataInfo` width and height were 0. `rect` uses pixel coordinates, not 0-10000.
 :::
 
 ```xml
@@ -501,7 +501,7 @@ Face detection with attribute analysis. NVR equivalent of IPC `VFD`. Uses `faceL
 
 ## Image Configuration Options
 
-The NVR alarm server settings allow configuring which images are sent. The `eventInfo` and `targetListInfo` are always present regardless of image setting.
+The HTTP POST page Attaching Image setting controls which images are sent: Snap sends the target crop, and Original sends the full scene. Alarm Server is a different feature. See [NVR Setup](/docs/getting-started/http-post-setup#nvr-setup). The `eventInfo` and `targetListInfo` are always present regardless of image setting.
 
 | NVR Setting | `sourceDataInfo` | `targetImageData` | `targetListInfo` | Typical Size |
 |---|---|---|---|---|
@@ -587,7 +587,7 @@ The NVR alarm server settings allow configuring which images are sent. The `even
 :::
 
 :::tip Application Guides
-For NVR webhook setup instructions, see [Webhook Event Notification API](/docs/applications/webhook-event-notification-api). For detection-specific guides, see:
+For NVR webhook setup instructions, see [NVR Setup](/docs/getting-started/http-post-setup#nvr-setup). For detection-specific guides, see:
 - [Human Detection & Intrusion](/docs/applications/human-detection-intrusion-api)
 - [Perimeter Security & Line Crossing](/docs/applications/perimeter-security-line-crossing-api)
 - [License Plate Recognition](/docs/applications/license-plate-recognition-camera-api)
