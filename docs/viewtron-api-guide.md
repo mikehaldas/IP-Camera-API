@@ -14,7 +14,7 @@
 > **Python API Server:** https://github.com/mikehaldas/IP-Camera-API
 >
 > **Support Forum:**
-> - [NVR Webhook Setup Guide](https://videos.cctvcamerapros.com/support/topic/setup-nvr-api-webhooks)
+> - [NVR Webhook Setup Guide](https://videos.cctvcamerapros.com/developer/docs/getting-started/http-post-setup#nvr-setup)
 > - [NVR API Events Reference](https://videos.cctvcamerapros.com/support/topic/nvr-webhook-api-ai-events)
 > - [IP Camera Webhook Setup Guide](https://videos.cctvcamerapros.com/support/topic/ip-camera-api-webbooks)
 > - [IP Camera API Events Reference](https://videos.cctvcamerapros.com/support/topic/ai-security-camera-api)

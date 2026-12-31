@@ -24,7 +24,7 @@ The NVR also has an HTTP POST system configured through its web interface. The N
 > Tested: IPC v1.9 (firmware 5.1.4.0, API version 1.7)
 
 :::caution v2.1 firmware
-`GetHttpPostConfig` and `SetHttpPostConfig` return HTTP 400 with `errorCode="1"` (Invalid Request) and are not listed by `GetSupportedAPIs`. Set up HTTP POST in the camera web interface (Network → HTTP POST, or similar). The commands below apply to firmware that lists them.
+`GetHttpPostConfig` and `SetHttpPostConfig` return HTTP 400 with `errorCode="1"` (Invalid Request) and are not listed by `GetSupportedAPIs`. Set up HTTP POST in the camera web interface (Config > Network > More... > HTTP Notification). The commands below apply to firmware that lists them.
 :::
 
 ---

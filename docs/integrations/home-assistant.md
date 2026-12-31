@@ -198,11 +198,11 @@ Then add the MQTT integration in Home Assistant: Settings > Devices & Services >
 
 Enable the detection type you want on your camera. For LPR cameras, enable License Plate Detection and draw the detection zone. For AI cameras, configure intrusion zones with person/vehicle filters.
 
-See the [application guides](/docs/category/applications) for detection-specific setup instructions, or the [HTTP POST Setup guide](/docs/getting-started/http-post-setup) for webhook configuration.
+See the [application guides](/docs/category/applications) for detection-specific setup instructions, or the [HTTP POST Setup guide](/docs/getting-started/http-post-setup#ip-camera-setup) for webhook configuration.
 
 ### 2. Point HTTP POST at the Bridge
 
-In the camera's web interface, open **Network**. The Network landing page lists this feature as **HTTP POST**. Once opened, the breadcrumb is **Network > Advanced**, and the tab or edit dialog may be labeled **HTTP Notification** or **HTTP POST**, depending on the camera firmware. On an NVR, use **Network > HTTP POST** (or **Integration > HTTP POST** in the sidebar).
+In the camera's web interface, open **Network**. The Network landing page lists this feature as **HTTP POST**. Once opened, the breadcrumb is **Network > Advanced**, and the tab or edit dialog may be labeled **HTTP Notification** or **HTTP POST**, depending on the camera firmware. On an NVR, use **Main Menu > Network > Integration > HTTP POST**, check **Enable**, then **Event Type > Configure**.
 
 Then click **Edit > Add** and configure:
 
@@ -213,7 +213,7 @@ Then click **Edit > Add** and configure:
 - **Smart Alarm Data:** check **Smart event data**, **Original picture**, and **Target picture**
 - **Smart Alarm Type:** the detection types you want (for LPR, License Plate Detection)
 
-Click Save. No reboot is needed; the camera starts sending as soon as the settings are saved. For the full settings table and screenshots, see the [viewtron-home-assistant README](https://github.com/mikehaldas/viewtron-home-assistant#4-configure-the-http-post-webhook-server) or the [HTTP POST Setup guide](/docs/getting-started/http-post-setup).
+Click Save. No reboot is needed; the camera starts sending as soon as the settings are saved. For the full settings table and screenshots, see the [viewtron-home-assistant README](https://github.com/mikehaldas/viewtron-home-assistant#4-configure-the-http-post-webhook-server) or the [HTTP POST Setup guide](/docs/getting-started/http-post-setup#ip-camera-setup).
 
 ### 3. Verify in Home Assistant
 
@@ -370,6 +370,6 @@ All Viewtron products are NDAA compliant.
 
 - **Email:** mike@viewtron.com
 - **Phone:** 561-433-8488
-- **Forum:** [NVR Webhook Setup Guide](https://videos.cctvcamerapros.com/support/topic/setup-nvr-api-webhooks)
+- **Forum:** [NVR Webhook Setup Guide](/docs/getting-started/http-post-setup#nvr-setup)
 
 Mike Haldas is available for questions, consultation, and custom software development for Viewtron API related projects. Email details about your project to mike@viewtron.com.

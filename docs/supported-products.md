@@ -83,6 +83,6 @@ Network video recorders with built-in PoE ports. Record IP cameras, manage AI de
 
 - **Email:** mike@viewtron.com
 - **Phone:** 561-433-8488
-- **Forum:** [NVR Webhook Setup Guide](https://videos.cctvcamerapros.com/support/topic/setup-nvr-api-webhooks)
+- **Forum:** [NVR Webhook Setup Guide](/docs/getting-started/http-post-setup#nvr-setup)
 
 Mike Haldas is available for questions, consultation, and custom software development for Viewtron API related projects. Email details about your project to mike@viewtron.com.
