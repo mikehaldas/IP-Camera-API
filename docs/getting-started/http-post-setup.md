@@ -16,7 +16,7 @@ sidebar_position: 5
 Before your server can receive AI detection events, you need to enable HTTP POST on the device that will send them. This page walks through the web interface setup for both IP cameras and NVRs.
 
 :::tip Which device should send events?
-- **IP Camera (direct)** - camera sends HTTP POST directly to your server. Requires the camera to be on your local network via a PoE switch (not through NVR PoE ports).
+- **IP Camera (direct)** - camera sends HTTP POST directly to your server. A camera plugged into the NVR's PoE ports is not reachable on the LAN, so to post directly put it on a PoE switch.
 - **NVR (forwarded)** - NVR receives events from connected cameras and forwards them to your server. Use this when cameras are connected to the NVR's built-in PoE ports, or when you want a single endpoint for all cameras.
 - **Both** - for maximum flexibility, configure the NVR to forward alarm events with images, and configure individual cameras to send `traject` real-time tracking data directly. Your server receives both streams.
 :::
@@ -145,11 +145,111 @@ On LPR-IP4 firmware 5.3.1, saving an entry here also turns on the older V1 HTTP 
 
 ## NVR Setup
 
-HTTP POST on a Viewtron NVR needs NVR firmware that supports it. Step-by-step NVR screens for that firmware are coming soon.
+Viewtron NVRs can forward camera AI events, including license plate recognition, by HTTP POST. This walkthrough was captured on a VT-NVR-8 running firmware 1.4.14 (API 2.0.1). Configure HTTP POST in the NVR's web interface. The NVR API does not expose this setting: `GetHttpPostConfig` and `SetHttpPostConfig` are not supported on the NVR.
+
+Only **Region Intrusion** and **Plate Recognition** were tested on this firmware. Other event types appear in the Event Type dialog, but they were not verified for this guide.
+
+The NVR forwards events in the v2.0.0 XML format and does not send `traject` real-time tracking data.
 
 :::caution Alarm Server is not HTTP POST
 Some NVR firmware has a page called **Alarm Server** under **Event Notification**. That is a separate feature, not HTTP POST, so it is not covered in this guide.
 :::
+
+### Step 1: Open Network from the Main Menu
+
+From the live view, open the Main Menu and choose **Network**.
+
+![NVR Main Menu with the Network tile selected](./img/http-post-setup/nvr-http-post-1-main-menu.jpg)
+
+### Step 2: Open HTTP POST under Integration
+
+In the left menu under **Integration**, click **HTTP POST**.
+
+![Network page with Integration expanded and HTTP POST highlighted](./img/http-post-setup/nvr-http-post-2-network-integration.jpg)
+
+### Step 3: Configure the HTTP POST destination
+
+On the HTTP POST page, check **Enable** and fill in your server details.
+
+![NVR HTTP POST settings page](./img/http-post-setup/nvr-http-post-3-settings.jpg)
+
+| Setting | Description | Example |
+|---------|-------------|---------|
+| **Enable** | Turns HTTP POST on | Checked |
+| **Server Address** | IP address of your API server | `192.0.2.50` |
+| **Port** | Port your server listens on | `5002` |
+| **Path** | URL path for the webhook endpoint | `/` |
+| **Protocol** | `HTTP` | `HTTP` |
+| **Username / Password** or **Anonymous Login** | Optional authentication for your server. Check **Anonymous Login** unless your server requires credentials | Anonymous Login checked |
+| **Connection** | `Persistent Connection` | `Persistent Connection` |
+| **Interval Time[s]** | Seconds between keepalive posts when **Send Heartbeat** is checked. `30` produces a keepalive about every 30 seconds | `30` |
+| **Send Heartbeat** | Check to send periodic keepalive POSTs | Checked |
+| **Schedule** | When to send events | `24x7` |
+| **Attaching Image** | **Snap** sends the target crop. **Original** sends the full scene | Both checked |
+| **Event Type** | Detection types this NVR forwards. Click **Configure** to edit the list | Region Intrusion, Plate Recognition |
+
+The **Manage** button next to Schedule opens the schedule editor. **Test** checks that the NVR can reach your server. **Apply** saves the page. **Default** restores the page defaults.
+
+### Step 4: Select event types
+
+Click **Configure** next to **Event Type**. Move events from the **Event** list to **Send Event** with **>>**. For example, add **Region Intrusion** and **Plate Recognition**. Click **OK**, then click **Apply** on the HTTP POST page.
+
+![Event Type dialog with Region Intrusion and Plate Recognition in Send Event](./img/http-post-setup/nvr-http-post-4-event-type.jpg)
+
+The **Event** list includes Motion Alarm, Sensor Alarm, Camera Offline, Object Abandoned/Missing, Video Exception, Line Crossing, Region Entrance, Region Exiting, Face Detection, Fire Detection, Temperature Detection, Loitering Detection, and more. The list scrolls.
+
+Only Region Intrusion and Plate Recognition were tested. Enabling another type here does not mean that type was verified for this firmware.
+
+### Camera-direct vs NVR-forwarded
+
+A camera plugged into the NVR's PoE ports is not reachable on the LAN. To receive camera-direct posts, connect that camera to a PoE switch on the LAN and point the camera's own HTTP POST at your server. Use NVR forwarding when the cameras stay on the NVR PoE ports, or when you want one destination for every channel.
+
+Camera-direct posts use the v1.x layout. NVR-forwarded posts use the v2.0.0 layout. The tables below compare intrusion and LPR posts from those two sources.
+
+### Intrusion: camera-direct (v1.x) vs NVR-forwarded (v2.0.0)
+
+| Field | Camera-direct (v1.x) | NVR-forwarded (v2.0.0) |
+|-------|----------------------|------------------------|
+| Event name | `smartType` `PEA` | `messageType` `alarmData`, `smartType` `regionIntrusion` |
+| Content-Type | `application/xml` | `application/soap+xml` |
+| Device identity | Camera name (and MAC/serial on some firmware) | `deviceInfo` block with the NVR name, NVR IP, and MAC |
+| Channel | Not the NVR channel model | `channelId` of the camera that triggered |
+| Start / stop | `SMART_START` / `SMART_STOP` inside the event | Separate `alarmStatus` `true` / `false` posts, with no images, about 240 ms before and after the event |
+| Target type | Numeric (`1` = person, `2` = car, `4` = bike) | Word (`person`, `car`) |
+| Zone | Boundary points on the event | `pointGroup` polygon |
+| IDs | `eventId` and `targetId` on the event | `eventId` and `targetId`; repeat updates for the same event share them |
+| Coordinates | 0-10000 | 0-10000 |
+| Keepalive | Camera heartbeat interval | About every 30 seconds on the tested NVR |
+
+### LPR: camera-direct (v1.x) vs NVR-forwarded (v2.0.0)
+
+| Field | Camera-direct (v1.x) | NVR-forwarded (v2.0.0) |
+|-------|----------------------|------------------------|
+| Event name | `smartType` `VEHICE` | `messageType` `alarmData`, `smartType` `vehicle` |
+| Content-Type | `application/xml` | `application/soap+xml` |
+| Plate number | Yes | Yes, in `licensePlateListInfo` |
+| Plate color | Numeric code | Text (for example `white`) |
+| Car attributes | Present on current firmware | Type, color, brand, and model |
+| Channel / camera | `channelId` | **Not included.** The post does not say which channel or camera read the plate |
+| Confidence | `PlateConfidence` | Absent |
+| Direction | `vehicleDirect` | Absent |
+| List match | `vehicleListType` | Empty `licensePlateMatchInfo` in the tested post |
+| IDs | `vehiceId` | `targetId`; no `eventId` |
+| Start / stop | Separate `vehiceAlarm` on/off posts | No plate start/stop posts |
+| Scene image | Overview JPEG with width and height | Scene image present; XML width and height reported as `0` |
+| Plate crop | Yes | Yes |
+| Coordinates | 0-10000 | Pixel coordinates on the scene |
+
+The key gap: **NVR plate posts do not say which channel or camera read the plate.** Intrusion posts from the same NVR do include `channelId`. Plan LPR integrations around that missing field if you forward plates through the NVR.
+
+See [examples/nvr-v2/vehicle-lpr-1.4.14.xml](https://github.com/mikehaldas/IP-Camera-API/blob/main/examples/nvr-v2/vehicle-lpr-1.4.14.xml) for a sanitized NVR plate post from this firmware, and [NVR Event Format](/docs/api-reference/events/nvr-event-format) for the v2.0.0 XML reference.
+
+### Handling NVR events
+
+- **Dedupe** NVR intrusion events by `eventId` plus channel. Repeat `alarmData` posts for the same event share `eventId` and `targetId`.
+- **alarmStatus** posts are small on/off notices with no images. Ignore them if you only need the event payload, or use them as the start and stop signal. They arrive about 240 ms before and after the matching intrusion `alarmData`.
+- **Keepalives** on the tested NVR arrived about every 30 seconds, matching **Interval Time[s]** `30` with **Send Heartbeat** checked. Acknowledge every keepalive the same way you acknowledge event posts. See [Server Requirements](#server-requirements).
+- NVR LPR posts have no `eventId` and no channel, so the intrusion dedupe key does not apply. Use plate text, `targetId`, and time, and do not assume you can tell which camera produced the read.
 
 ---
 

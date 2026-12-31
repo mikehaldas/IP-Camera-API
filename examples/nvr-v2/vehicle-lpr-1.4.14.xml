@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- NVR v2.0: vehicle (License Plate Recognition)
+     Captured from VT-NVR-8 firmware 1.4.14 (API 2.0.1).
+     Base64 image data has been replaced with short placeholders.
+     Device identity uses documentation examples. IB36NL is a test plate.
+
+     This post has no channelId, no eventId, no confidence, no direction,
+     and no plate start/stop alarmStatus. licensePlateMatchInfo is empty.
+     sourceDataInfo width and height are 0 even though a scene JPEG is present.
+     rect uses pixel coordinates on the scene, not the 0-10000 scale.
+
+     IPC v1.x equivalent: VEHICE / VEHICLE
+     Older NVR sample with channelId: vehicle-lpr.xml -->
+<config version="2.0.0" xmlns="http://www.ipc.com/ver10">
+	<messageType>alarmData</messageType>
+	<deviceInfo>
+		<deviceName><![CDATA[Demo NVR]]></deviceName>
+		<ip><![CDATA[192.0.2.10]]></ip>
+		<mac><![CDATA[00:00:00:00:00:00]]></mac>
+	</deviceInfo>
+	<smartType>vehicle</smartType>
+	<currentTime>1798726290878000</currentTime>
+	<sourceDataInfo><dataType>0</dataType>
+		<width>0</width>
+		<height>0</height>
+		<sourceBase64Length>498792</sourceBase64Length>
+		<sourceBase64Data>BASE64_JPEG_OVERVIEW_IMAGE</sourceBase64Data>
+	</sourceDataInfo>
+	<licensePlateListInfo><item><targetId>5</targetId>
+			<rect><x1>893</x1>
+				<y1>478</y1>
+				<x2>1197</x2>
+				<y2>682</y2>
+			</rect>
+			<licensePlateAttribute><licensePlateNumber><![CDATA[IB36NL]]></licensePlateNumber>
+				<color><![CDATA[white]]></color>
+			</licensePlateAttribute>
+			<carRect><x1>0</x1>
+				<y1>0</y1>
+				<x2>0</x2>
+				<y2>0</y2>
+			</carRect>
+			<carAttribute><carType><![CDATA[unknown]]></carType>
+				<color><![CDATA[unknown]]></color>
+				<brand><![CDATA[-]]></brand>
+				<model><![CDATA[-]]></model>
+			</carAttribute>
+			<licensePlateMatchInfo></licensePlateMatchInfo>
+			<targetImageData><dataType>0</dataType>
+				<width>304</width>
+				<height>204</height>
+				<targetBase64Length>35908</targetBase64Length>
+				<targetBase64Data>BASE64_JPEG_PLATE_CROP</targetBase64Data>
+			</targetImageData>
+		</item>
+	</licensePlateListInfo>
+</config>
