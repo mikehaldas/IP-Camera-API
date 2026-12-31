@@ -31,7 +31,7 @@ NVRs send alarm data using config version `2.0.0` with `Content-Type: applicatio
 
 ## Keepalive
 
-Periodic heartbeat. The interval is most likely set by the heartbeat or keepalive setting in the NVR's HTTP POST or alarm server configuration, so don't assume a fixed number. Keepalives follow Interval Time[s] when Send Heartbeat is checked (30 gave about 30 s keepalives on 1.4.14). An earlier version of this page said "approximately every 10 seconds"; that figure is unconfirmed. Base any "connection lost" timeout on the interval you configured.
+Periodic heartbeat. Keepalives follow **Interval Time[s]** on the NVR's HTTP POST page when **Send Heartbeat** is checked (`30` gave about 30 s keepalives on firmware 1.4.14), so don't assume a fixed number. An earlier version of this page said "approximately every 10 seconds"; that figure is unconfirmed. Base any "connection lost" timeout on the interval you configured.
 
 ```xml
 <?xml version="1.0" encoding="UTF-8"?>
