@@ -15,7 +15,8 @@ Posts forwarded by a Viewtron NVR from cameras connected to its PoE ports.
 | [target-counting-by-line.xml](nvr-v2/target-counting-by-line.xml) | `targetCountingByLine` | Object counted crossing a line |
 | [target-counting-by-area.xml](nvr-v2/target-counting-by-area.xml) | `targetCountingByArea` | Object counted within a zone |
 | [video-metadata.xml](nvr-v2/video-metadata.xml) | `videoMetadata` | Continuous full-frame object detection |
-| [vehicle-lpr.xml](nvr-v2/vehicle-lpr.xml) | `vehicle` | License plate detected with vehicle attributes |
+| [vehicle-lpr.xml](nvr-v2/vehicle-lpr.xml) | `vehicle` | License plate detected with vehicle attributes (includes `channelId`) |
+| [vehicle-lpr-1.4.14.xml](nvr-v2/vehicle-lpr-1.4.14.xml) | `vehicle` | License plate post from VT-NVR-8 firmware 1.4.14. No `channelId`, pixel plate coordinates, scene width/height `0` |
 | [face-detection.xml](nvr-v2/face-detection.xml) | `videoFaceDetect` | Face detected with age/sex/glasses/mask |
 | [keepalive.xml](nvr-v2/keepalive.xml) | — | Periodic heartbeat (no alarm data) |
 | [alarm-status.xml](nvr-v2/alarm-status.xml) | — | Alarm start/stop notification (no images) |
@@ -66,7 +67,7 @@ In real posts, these are standard base64-encoded JPEG data. Decode with any base
 
 ## Coordinate System
 
-All bounding box coordinates (`rect`, `pointGroup`, `boundary`) use a normalized 0–10000 scale on both axes, regardless of actual image resolution. To convert to pixel coordinates:
+Most bounding box coordinates (`rect`, `pointGroup`, `boundary`) use a normalized 0–10000 scale on both axes, regardless of actual image resolution. NVR LPR plate `rect` values on firmware 1.4.14 are pixel coordinates on the scene image. To convert 0–10000 coordinates to pixels:
 
 ```
 pixel_x = (coordinate_x / 10000) * image_width

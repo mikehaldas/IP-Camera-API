@@ -1,3 +1,4 @@
 # Documented example ranges ignored by the private-address rule.
 # One IPv4 address or one network prefix per line.
-# This file starts with no entries.
+192.168.1.10
+192.168.1.50

@@ -174,9 +174,9 @@ Unlike the Python SDK (which returns a different class per event type), the Node
 | `category` | string | `"lpr"`, `"face"`, `"intrusion"`, `"counting"`, `"metadata"`, `"traject"` |
 | `eventType` | string | Raw smartType code (IPC uppercase e.g. `VEHICE`, NVR camelCase e.g. `vehicle`) |
 | `eventDescription` | string | Human-readable description (e.g. `"License Plate Detection"`) |
-| `cameraName` | string | Device or camera name |
-| `cameraIp` | string | Camera IP address (NVR events only; empty for IPC) |
-| `channelId` | string | NVR channel number (NVR only; empty for IPC) |
+| `cameraName` | string | Device or camera name. On NVR events this is the NVR name from `deviceInfo`, not the camera name. |
+| `cameraIp` | string | On NVR events this is the NVR IP from `deviceInfo`, not the camera IP. Empty for IPC. |
+| `channelId` | string | NVR channel number (NVR only; empty for IPC). NVR LPR posts may omit the channel. |
 | `timestamp` | string | Event timestamp from the XML |
 
 ### LPR Fields (`category === "lpr"`)
